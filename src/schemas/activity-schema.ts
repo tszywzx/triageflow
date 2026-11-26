@@ -30,6 +30,6 @@ export const activitySchema: CollectionSchema = {
   permissions: {
     viewer: { read: true, create: false, update: false, delete: false },
     member: { read: true, create: false, update: false, delete: false },
-    admin: { read: true, create: false, update: false, delete: false },
+    admin: { read: true, create: false, update: false, delete: true },
   },
 }
