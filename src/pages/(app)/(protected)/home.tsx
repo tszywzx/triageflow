@@ -346,7 +346,7 @@ export default function BoardPage() {
         ) : patients.length === 0 ? (
           <EmptyBoard
             canRegister={canRegister}
-            canSeed={canDisposition}
+            canSeed={canRegister}
             seeding={seeding}
             onNew={() => {
               setEditing(null)

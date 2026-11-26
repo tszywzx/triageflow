@@ -360,10 +360,16 @@ export const actions: Record<string, Action> = {
     return { success: true, data: { summary, at: now, by: actor.name } }
   },
 
-  /** Seed a realistic board for the first-run demo. Physicians only, empty board only. */
+  /**
+   * Seed a realistic board for the first-run demo. Any clinical staff member
+   * may load it, but only while the board is empty — this is a demo utility,
+   * not a clinical action, so it does not need a physician.
+   */
   seedDemoBoard: async (ctx) => {
     const actor = await resolveActor(ctx)
-    if (actor.role !== 'admin') return fail('Physician role required to load the demo board.')
+    if (actor.role !== 'admin' && actor.role !== 'member') {
+      return fail('Only clinical staff can load the demo board.')
+    }
 
     const existing = await ctx.tools.query<Patient>('patients', { limit: 1 })
     if (!existing.success) return existing

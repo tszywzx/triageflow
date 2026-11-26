@@ -93,7 +93,7 @@ The presence room is ephemeral by design: closing the tab removes the viewer wit
 | `updatePatientIntake` | registrar or physician | Edits demographics, vitals, working note + audit row |
 | `updatePatient` | physician | Status move, room, assignment, discharge + audit row |
 | `summarizePatient` | nurse, physician | Calls Claude and stores the brief + audit row |
-| `seedDemoBoard` | physician | Seeds a fictional, empty board |
+| `seedDemoBoard` | nurse, physician | Seeds a fictional, empty board |
 | `deletePatient` | physician | Removes the chart, keeps the deletion audit row |
 
 Each handler resolves the caller's role with `resolveAppRole(env, userId)` **inside the worker** and refuses before touching a record. The actions use `tools.*`, which bypass per-record RBAC by design — the role check is the authorization boundary, and the audit row is written with the same identity.
