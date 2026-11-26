@@ -17,6 +17,10 @@
  * they stay consistent across every preset.
  */
 @theme {
+  /* Type: Plex Sans for the chart, Plex Mono for vitals, clocks and lane codes. */
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
   /* shadcn core tokens — slate (default): neutral gray on near-black, indigo accent */
   --color-background: #0a0a0a;
   --color-foreground: #e8eaed;
@@ -164,7 +168,7 @@
   }
 
   body {
-    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -231,4 +235,53 @@
   a, button, [role="button"], input, select, textarea {
     touch-action: manipulation;
   }
+}
+
+/* A faint clinical grid behind the board and the landing preview. */
+@utility triage-grid {
+  background-image:
+    linear-gradient(to right, rgba(214, 243, 106, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 243, 106, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes triage-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214, 243, 106, 0.45); }
+  50% { box-shadow: 0 0 0 4px rgba(214, 243, 106, 0); }
+}
+
+@utility live-dot {
+  animation: triage-pulse 2.4s ease-out infinite;
+}
+
+@keyframes triage-drawer-in {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@utility drawer-in {
+  animation: triage-drawer-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes triage-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@utility rise-in {
+  animation: triage-rise 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot,
+  .drawer-in,
+  .rise-in {
+    animation: none;
+  }
+}
+
+/* Thin, quiet scrollbars inside lanes. */
+@utility no-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
 }

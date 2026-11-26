@@ -6,13 +6,10 @@ test.describe('API tests', () => {
     expect(res.ok()).toBeTruthy()
   })
 
-  test('WebSocket endpoint exists', async ({ page }) => {
-    // /home is a dynamic page (under src/pages/(app)/), so mounting it boots
-    // the providers and auto-connects the records WebSocket. The static
-    // landing at '/' deliberately does neither — see smoke.spec.ts.
+  test('gated app entry renders without a session', async ({ page }) => {
+    // /home is a dynamic page under src/pages/(app)/; signed-out visitors get
+    // the access screen instead of a half-mounted record socket.
     await page.goto('/home')
-    // Wait for the app to connect its WebSocket (it auto-connects on mount)
-    await page.waitForSelector('[data-testid="app-navigation"]', { timeout: 15000 })
-    // If the app loaded and connected, the WS endpoint works
+    await page.waitForSelector('[data-testid="access-screen"]', { timeout: 15000 })
   })
 })

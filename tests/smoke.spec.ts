@@ -52,15 +52,18 @@ test.describe('Smoke tests', () => {
     expect(offenders).toEqual([])
   })
 
-  test('dynamic app boundary mounts on /home', async ({ page }) => {
+  test('gated /home shows the clinical access screen', async ({ page }) => {
     await page.goto('/home')
-    await expect(page.getByTestId('app-navigation')).toBeVisible({ timeout: 15000 })
+    await expect(page.getByTestId('access-screen')).toBeVisible({ timeout: 15000 })
+    await expect(page.getByTestId('nav-sign-in-button')).toBeVisible()
+    await expect(page.getByTestId('app-navigation')).toHaveCount(0)
+    await expect(page.getByTestId('nav-user-name')).toHaveCount(0)
   })
 
-  test('sign-in button visible when logged out', async ({ page }) => {
+  test('sign-in overlay opens from the access screen', async ({ page }) => {
     await page.goto('/home')
-    await expect(page.getByTestId('nav-sign-in-button')).toBeVisible({ timeout: 15000 })
-    await expect(page.getByTestId('nav-user-name')).toHaveCount(0)
+    await page.getByTestId('nav-sign-in-button').click()
+    await expect(page.getByRole('dialog')).toBeVisible()
   })
 
   test('unknown route shows 404', async ({ page }) => {

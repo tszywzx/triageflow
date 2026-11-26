@@ -8,10 +8,14 @@
  */
 
 import type { CollectionSchema } from 'deepspace/schema'
+import { activitySchema } from './schemas/activity-schema'
+import { patientsSchema } from './schemas/patients-schema'
 import { usersSchema } from './schemas/users-schema'
 import { settingsSchema } from './schemas/admin-schema'
 
 export const schemas: CollectionSchema[] = [
   usersSchema,
   settingsSchema,
+  patientsSchema,
+  activitySchema,
 ]

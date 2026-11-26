@@ -16,6 +16,41 @@
  *   4. Switch to it via `data-theme` on <html> in index.html.
  */
 
+/*
+ * Night Shift — TriageFlow's product theme.
+ *
+ * A dark charting surface with a single signal-lime accent. Clinical status
+ * colors (waiting / triaged / in-room / closed) are defined in
+ * src/lib/triage.ts and stay constant across this theme.
+ */
+[data-theme="nightshift"] {
+  color-scheme: dark;
+  --color-background: #080b0a;
+  --color-foreground: #e9efeb;
+  --color-card: #101614;
+  --color-card-foreground: #e9efeb;
+  --color-popover: #131a18;
+  --color-popover-foreground: #e9efeb;
+  --color-primary: #d6f36a;
+  --color-primary-foreground: #0b1008;
+  --color-secondary: #17211e;
+  --color-secondary-foreground: #dce7e1;
+  --color-muted: #131c19;
+  --color-muted-foreground: #8fa49a;
+  --color-accent: #1d2a25;
+  --color-accent-foreground: #eef4f0;
+  --color-destructive: #ff6b6b;
+  --color-destructive-foreground: #1b0606;
+  --color-border: #24332d;
+  --color-input: #2c3d36;
+  --color-ring: #d6f36a;
+  --radius: 0.5rem;
+  --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.32);
+  --shadow-card-hover: 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+  --color-shell: #060908;
+  --color-shell-panel: #0d1311;
+}
+
 /* Paper — light example theme; shows the full token contract incl.
  * `color-scheme: light`. Replace or delete it once the app has its own. */
 [data-theme="paper"] {

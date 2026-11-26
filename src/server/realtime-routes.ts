@@ -25,16 +25,17 @@ function wsRoute(
     if (!id) return new Response('Not found', { status: 404 })
     const url = new URL(c.req.url)
     const token = url.searchParams.get('token')
+    // TriageFlow is a fully gated app: no token, no socket. UI gating alone is
+    // not authorization, and the records/presence DOs must never be reachable
+    // anonymously even though every collection also denies `*`.
+    if (!token) return new Response('Unauthorized', { status: 401 })
+    const auth = (await verifyJwt(jwtConfig(c.env), token)).result
+    if (!auth) return new Response('Unauthorized', { status: 401 })
 
-    let auth: VerifyResult | null = null
-    if (token) {
-      auth = (await verifyJwt(jwtConfig(c.env), token)).result
-      if (!auth) return new Response('Unauthorized', { status: 401 })
-    }
     const roomRequest = authenticatedRoomRequest(
       c.req.raw,
       auth,
-      auth ? await extraIdentity?.(auth, c.env) : undefined,
+      await extraIdentity?.(auth, c.env),
     )
 
     const namespace = doNamespace(c.env)
