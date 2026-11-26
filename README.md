@@ -30,7 +30,9 @@ Open the printed localhost URL and sign in. The first account to sign in is the 
 
 ## Demo flow
 
-1. Sign in as the owner, then choose **Load demo board** on the empty board.
+The live deployment is already seeded with seven fictional patients and one AI brief. A fresh local app starts empty and offers **Load demo board**.
+
+1. Sign in with the app owner account (physician). With a fresh local app, choose **Load demo board** on the empty board.
 2. Open **Maya Rodriguez** → **Generate handoff brief**.
 3. Open Priya Nair → **Move to Triaged**. Watch a second browser update without a refresh.
 4. In a second browser, sign in as another account and open the same card. It is read-only until a physician promotes that account.
