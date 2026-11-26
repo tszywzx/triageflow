@@ -375,6 +375,23 @@ export const actions: Record<string, Action> = {
     if (!existing.success) return existing
     if (existing.data.count > 0) return fail('The board already has patients.')
 
+    // Seeded move rows need a physician name, even when a nurse loads the
+    // demo. Use a real physician if one is in the roster; otherwise use a
+    // fictional attending so the board reads coherently. Assignment stays
+    // unassigned when no real physician exists.
+    const roster = await ctx.tools.query<{ name?: string; email?: string }>('users', {
+      where: { role: 'admin' },
+      limit: 1,
+    })
+    const physicianRecord = roster.success ? roster.data.records[0] : undefined
+    const physician: Actor = physicianRecord
+      ? {
+          id: physicianRecord.recordId,
+          name: (physicianRecord.data.name || physicianRecord.data.email || 'Attending').trim(),
+          role: 'admin',
+        }
+      : { id: 'demo-attending', name: 'Dr. Lena Ortiz', role: 'admin' }
+
     const now = Date.now()
     const minutesAgo = (minutes: number) => new Date(now - minutes * 60_000).toISOString()
     const demoPatients: Array<Patient & { doorMinutes?: number; movedMinutesAgo?: number }> = [
@@ -387,7 +404,7 @@ export const actions: Record<string, Action> = {
         acuity: 1,
         status: 'in-room',
         room: 'Bay 2',
-        assignedTo: actor.id,
+        assignedTo: physicianRecord?.recordId,
         vitals: { hr: 118, sbp: 152, dbp: 94, rr: 24, spo2: 94, temp: 36.8 },
         notes: 'ECG at 14:22 shows ST elevation in II, III, aVF. Cath lab notified.',
         arrivedAt: minutesAgo(14),
@@ -404,7 +421,7 @@ export const actions: Record<string, Action> = {
         acuity: 1,
         status: 'in-room',
         room: 'Bay 1',
-        assignedTo: actor.id,
+        assignedTo: physicianRecord?.recordId,
         vitals: { hr: 88, sbp: 186, dbp: 102, rr: 18, spo2: 96, temp: 36.6 },
         notes: 'Stroke alert activated. Last known well 35 min ago. CT in progress.',
         arrivedAt: minutesAgo(22),
@@ -479,7 +496,7 @@ export const actions: Record<string, Action> = {
         acuity: 3,
         status: 'discharged',
         room: 'Bay 4',
-        assignedTo: actor.id,
+        assignedTo: physicianRecord?.recordId,
         vitals: { hr: 112, sbp: 104, dbp: 64, rr: 22, spo2: 98, temp: 39.2 },
         notes: 'Given antipyretic. Discharged with outpatient follow-up.',
         arrivedAt: minutesAgo(95),
@@ -506,7 +523,7 @@ export const actions: Record<string, Action> = {
         notes: demo.notes,
         arrivedAt: demo.arrivedAt,
         lastMovedAt: demo.lastMovedAt,
-        lastMovedBy: demo.lastMovedBy,
+        lastMovedBy: demo.status === 'waiting' ? actor.name : physician.name,
         firstSeenAt: demo.firstSeenAt,
         dischargedAt: demo.dischargedAt,
       }
@@ -522,7 +539,7 @@ export const actions: Record<string, Action> = {
         at: demo.arrivedAt,
       })
       if (demo.status !== 'waiting') {
-        await writeActivity(ctx.tools, actor, record, {
+        await writeActivity(ctx.tools, physician, record, {
           patientId: result.data.recordId,
           action: demo.status === 'discharged' ? 'discharged' : 'moved',
           summary:
