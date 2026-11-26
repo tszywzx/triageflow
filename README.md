@@ -2,7 +2,7 @@
 
 **A realtime emergency-department triage board.** Waiting room, treatment bays, role-checked moves and an AI handoff brief — one live board for the whole care team.
 
-[Live app](https://triageflow.app.space) · [Writeup](./WRITEUP.md)
+[Live app](https://triageflow.app.space) · [Writeup](./WRITEUP.md) · [GitHub repo](https://github.com/tszywzx/triageflow)
 
 ![TriageFlow board](./docs/screenshots/board.png)
 

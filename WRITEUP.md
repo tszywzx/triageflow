@@ -1,6 +1,6 @@
 # TriageFlow — writeup
 
-**Live:** https://triageflow.app.space · **Repo:** this checkout · **Demo data:** fictional only
+**Live:** https://triageflow.app.space · **Repo:** https://github.com/tszywzx/triageflow · **Demo data:** fictional only
 
 ![The board](./docs/screenshots/board.png)
 
