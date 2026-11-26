@@ -43,6 +43,9 @@ export const patientsSchema: CollectionSchema = {
   permissions: {
     viewer: { read: true, create: false, update: false, delete: false },
     member: { read: true, create: false, update: false, delete: false },
-    admin: { read: true, create: true, update: true, delete: true },
+    // Even admins write through actions. Closing the client path entirely is
+    // what makes the audit trail trustworthy: there is no browser write that
+    // can skip the role check or the activity row.
+    admin: { read: true, create: false, update: false, delete: false },
   },
 }

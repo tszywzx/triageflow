@@ -140,7 +140,14 @@ export function AccessScreen() {
         </div>
       </div>
 
-      {showAuth && <AuthOverlay onClose={() => setShowAuth(false)} />}
+      {showAuth && (
+        <AuthOverlay
+          onClose={() => setShowAuth(false)}
+          title="Sign in to TriageFlow"
+          description="Your verified identity signs every board move."
+          logo={<BrandMark compact />}
+        />
+      )}
     </div>
   )
 }

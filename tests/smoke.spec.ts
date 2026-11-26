@@ -63,7 +63,7 @@ test.describe('Smoke tests', () => {
   test('sign-in overlay opens from the access screen', async ({ page }) => {
     await page.goto('/home')
     await page.getByTestId('nav-sign-in-button').click()
-    await expect(page.getByRole('dialog')).toBeVisible()
+    await expect(page.getByTestId('auth-overlay')).toBeVisible()
   })
 
   test('unknown route shows 404', async ({ page }) => {
